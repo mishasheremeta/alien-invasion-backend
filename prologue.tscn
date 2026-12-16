@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bqxuvqq4yclw8"]
+
+[ext_resource type="Script" uid="uid://drmatwjuhbcu3" path="res://Prologue.cs" id="1_ex3hv"]
+
+[node name="Prologue" type="Control" unique_id=63765834]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ex3hv")
+NextScene = "uid://dri6at87winlh"

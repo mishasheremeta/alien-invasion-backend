@@ -2,9 +2,9 @@ using Godot;
 
 public partial class Shotgun : Node3D
 {
-	[ExportGroup("Шляхи")]
-	[Export] public NodePath CameraPath { get; set; } = "..";
-	[Export] public NodePath AmmoLabelPath { get; set; }
+	[ExportGroup("Посилання")]
+	[Export] public NodePath CameraPath { get; set; } = new NodePath("..");
+	[Export] public NodePath AmmoLabelPath { get; set; } = new NodePath("../../CanvasLayer/AmmoLabel");
 
 	[ExportGroup("Боєприпаси")]
 	[Export] public int MagazineCapacity { get; set; } = 8;
@@ -65,14 +65,13 @@ public partial class Shotgun : Node3D
 			GD.PrintErr("Shotgun: Не вказано WeaponScene у інспекторі!");
 		}
 
-		// Індикатор: свій Label, якщо вказаний, інакше створюємо сами
 		if (AmmoLabelPath != null && !AmmoLabelPath.IsEmpty)
 			_ammoLabel = GetNodeOrNull<Label>(AmmoLabelPath);
 
 		if (_ammoLabel == null)
 			CreateAmmoUI();
 
-		// Знаходимо Player серед батьківських вузлів
+		// Знаходимо Player серед батьківських вузлів.
 		Node current = GetParent();
 		while (current != null)
 		{
@@ -120,6 +119,7 @@ public partial class Shotgun : Node3D
 		if (_camera == null)
 			return;
 
+		// Ліва кнопка миші — постріл.
 		if (@event is InputEventMouseButton mouseEvent
 			&& mouseEvent.ButtonIndex == MouseButton.Left
 			&& mouseEvent.Pressed)
@@ -127,6 +127,7 @@ public partial class Shotgun : Node3D
 			Shoot();
 		}
 
+		// R — перезаряджання.
 		if (@event is InputEventKey keyEvent
 			&& keyEvent.Pressed
 			&& !keyEvent.Echo
@@ -143,6 +144,7 @@ public partial class Shotgun : Node3D
 		if (_fireTimer > 0.0f)
 			_fireTimer -= dt;
 
+		// Поступове перезаряджання по одному патрону.
 		if (_isReloading)
 		{
 			_reloadTimer -= dt;
@@ -151,6 +153,7 @@ public partial class Shotgun : Node3D
 				LoadOneShell();
 		}
 
+		// Повернення моделі після віддачі.
 		_recoilAmount = Mathf.Lerp(
 			_recoilAmount,
 			0.0f,
@@ -167,7 +170,7 @@ public partial class Shotgun : Node3D
 		if (_fireTimer > 0.0f)
 			return;
 
-		// Постріл може перервати перезаряджання
+		// Постріл може перервати перезаряджання.
 		if (_isReloading)
 		{
 			_isReloading = false;
@@ -189,6 +192,7 @@ public partial class Shotgun : Node3D
 		_fireTimer = Mathf.Max(0.05f, FireCooldown);
 		_recoilAmount = -Mathf.Abs(RecoilDistance);
 
+		// Центр екрана.
 		Vector2 screenCenter = GetViewport().GetVisibleRect().Size / 2.0f;
 
 		Vector3 origin = _camera.ProjectRayOrigin(screenCenter);
@@ -197,6 +201,7 @@ public partial class Shotgun : Node3D
 		Vector3 right = _camera.GlobalBasis.X;
 		Vector3 up = _camera.GlobalBasis.Y;
 
+		// Один постріл дробовика — декілька променів картечі.
 		int pelletCount = Mathf.Max(1, PelletsPerShot);
 
 		for (int i = 0; i < pelletCount; i++)
@@ -213,6 +218,7 @@ public partial class Shotgun : Node3D
 
 		UpdateAmmoUI();
 
+		// Автоматично починаємо перезаряджання, якщо магазин спорожнів.
 		if (_ammoInMagazine == 0 && _reserveAmmo > 0)
 			StartReload();
 	}
@@ -222,16 +228,19 @@ public partial class Shotgun : Node3D
 		Vector3 end = origin + direction * Range;
 
 		var query = PhysicsRayQueryParameters3D.Create(origin, end);
-
 		query.CollisionMask = CollisionMask;
 		query.CollideWithBodies = true;
 		query.CollideWithAreas = true;
 
+		// Не дозволяємо променю влучити в самого гравця.
 		if (_player != null)
 			query.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
 
-		var hit = GetWorld3D().DirectSpaceState.IntersectRay(query);
+		var spaceState = GetViewport()?.World3D?.DirectSpaceState;
+		if (spaceState == null)
+			return;
 
+		var hit = spaceState.IntersectRay(query);
 		if (hit.Count == 0)
 			return;
 
@@ -239,12 +248,11 @@ public partial class Shotgun : Node3D
 			return;
 
 		Node hitNode = colliderValue.AsGodotObject() as Node;
-
 		if (hitNode == null)
 			return;
 
+		// Шукаємо вузол з методом TakeDamage, навіть якщо влучили в дочірню колізію мутанта.
 		Node target = hitNode;
-
 		while (target != null)
 		{
 			if (target.HasMethod("TakeDamage"))
@@ -252,7 +260,6 @@ public partial class Shotgun : Node3D
 				target.Call("TakeDamage", DamagePerPellet);
 				break;
 			}
-
 			target = target.GetParent();
 		}
 	}
@@ -293,6 +300,7 @@ public partial class Shotgun : Node3D
 
 		UpdateAmmoUI();
 
+		// Якщо магазин ще не повний — заряджаємо наступний патрон.
 		if (_ammoInMagazine < MagazineCapacity && _reserveAmmo > 0)
 		{
 			_reloadTimer = Mathf.Max(0.05f, ReloadShellTime);
@@ -315,15 +323,16 @@ public partial class Shotgun : Node3D
 		_ammoLabel.Text = $"ДРОБОВИК  {_ammoInMagazine} / {_reserveAmmo}{status}";
 
 		if (_ammoInMagazine <= 0 && _reserveAmmo <= 0)
-			_ammoLabel.Modulate = new Color(1f, 0.25f, 0.25f);   // патронів немає зовсім
+			_ammoLabel.Modulate = new Color(1f, 0.25f, 0.25f);
 		else if (_isReloading)
-			_ammoLabel.Modulate = new Color(1f, 0.85f, 0.3f);    // перезарядка
+			_ammoLabel.Modulate = new Color(1f, 0.85f, 0.3f);
 		else if (_ammoInMagazine <= 0)
-			_ammoLabel.Modulate = new Color(1f, 0.5f, 0.3f);     // магазин порожній
+			_ammoLabel.Modulate = new Color(1f, 0.5f, 0.3f);
 		else
 			_ammoLabel.Modulate = Colors.White;
 	}
 
+	// Можна викликати з іншого скрипта, щоб додати патрони.
 	public void AddReserveAmmo(int amount)
 	{
 		if (amount <= 0)

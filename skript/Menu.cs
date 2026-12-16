@@ -3,7 +3,7 @@ using Godot;
 public partial class Menu : Control
 {
 	[Export(PropertyHint.File, "*.tscn")]
-	public string GameScenePath { get; set; } = "res://world/map.tscn";
+	public string GameScenePath { get; set; } ="res://prologue.tscn";
 
 	private static readonly Vector2I[] Resolutions =
 	{
