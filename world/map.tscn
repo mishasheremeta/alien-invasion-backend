@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://sc2a8lpjy0p6" path="res://models/ShotgunModel/shotgun_2.tscn" id="4_epef7"]
 [ext_resource type="Texture2D" uid="uid://vibhaiypedqq" path="res://world/map_Horror_Metal_07-512x512.png" id="5_k782d"]
 [ext_resource type="Script" uid="uid://b1wfispyb4n2m" path="res://world/WaveSpawner.cs" id="12_epef7"]
+[ext_resource type="Script" uid="uid://dbhoqp0btqw1j" path="res://skript/PauseMenu.cs" id="15_28vak"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_apksr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -7709,3 +7710,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.35627, -3.5120459, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.98893, -5.4890947, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=624651021]
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1731739389]
+script = ExtResource("15_28vak")
+MainMenu = "uid://4w5701pvu1uf"

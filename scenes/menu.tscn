@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://4w5701pvu1uf"]
 
-[ext_resource type="Script" uid="uid://cuq3mkfet682w" path="res://skript/Menu.cs" id="1_1pk3a"]
-[ext_resource type="Texture2D" uid="uid://uhdm32hwq7t2" path="res://for menu/photo/menu photo.jpg" id="1_dqtp5"]
-[ext_resource type="FontFile" uid="uid://dpgm04ojk6goe" path="res://for menu/fonts/a-friend-in-deed.ttf" id="2_dqtp5"]
-[ext_resource type="AudioStream" uid="uid://1optal33q2nr" path="res://for menu/menu music/alien invasion(threme)(full).mp3" id="4_1pk3a"]
+[ext_resource type="Script" uid="uid://cuq3mkfet682w" path="res://skript/Menu.cs" id="1_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://uhdm32hwq7t2" path="res://for menu/photo/menu photo.jpg" id="2_4ytvr"]
+[ext_resource type="FontFile" uid="uid://dpgm04ojk6goe" path="res://for menu/fonts/a-friend-in-deed.ttf" id="3_g3eks"]
+[ext_resource type="AudioStream" uid="uid://1optal33q2nr" path="res://for menu/menu music/alien invasion(threme)(full).mp3" id="4_v86rl"]
 
 [node name="Menu" type="Control" unique_id=822750804]
 layout_mode = 3
@@ -18,7 +18,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("1_1pk3a")
+script = ExtResource("1_mhnvy")
+GameScenePath = "uid://bqxuvqq4yclw8"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=265911264]
 layout_mode = 1
@@ -29,7 +30,7 @@ offset_top = -348.0
 offset_right = 960.0
 offset_bottom = 732.0
 grow_vertical = 2
-texture = ExtResource("1_dqtp5")
+texture = ExtResource("2_4ytvr")
 
 [node name="Label" type="Label" parent="." unique_id=1518642064]
 modulate = Color(0.12156863, 0.5372549, 0.36078432, 1)
@@ -43,7 +44,7 @@ offset_top = -187.0
 offset_right = 233.0
 offset_bottom = -92.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 100
 text = "ALIEN INVASION"
 
@@ -65,7 +66,7 @@ theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 89
 text = "Start
 "
@@ -89,7 +90,7 @@ theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 89
 text = "Settings
 
@@ -114,14 +115,14 @@ theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 89
 text = "quit
 "
 alignment = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=30905801]
-stream = ExtResource("4_1pk3a")
+stream = ExtResource("4_v86rl")
 autoplay = true
 
 [node name="Panel" type="Panel" parent="." unique_id=1102397663]
@@ -146,7 +147,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 96.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 100
 text = "Settings"
 horizontal_alignment = 1
@@ -169,7 +170,7 @@ theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.36862746, 0.69411767, 0.54509807, 1)
-theme_override_fonts/font = ExtResource("2_dqtp5")
+theme_override_fonts/font = ExtResource("3_g3eks")
 theme_override_font_sizes/font_size = 89
 text = "back
 
