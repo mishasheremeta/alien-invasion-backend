@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bqxuvqq4yclw8"]
 
-[ext_resource type="Script" uid="uid://drmatwjuhbcu3" path="res://skript/Prologue.cs" id="1_ex3hv"]
+[ext_resource type="Script" uid="uid://drmatwjuhbcu3" path="res://skript/Prologue.cs" id="1_5jffm"]
+[ext_resource type="FontFile" uid="uid://flplq2wsdr8n" path="res://shrift/prologue.ttf" id="2_x1kem"]
 
 [node name="Prologue" type="Control" unique_id=63765834]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_ex3hv")
+script = ExtResource("1_5jffm")
 NextScene = "uid://dri6at87winlh"
+TextFont = ExtResource("2_x1kem")

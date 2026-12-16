@@ -7689,6 +7689,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2498467, 0.025920868)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8481615, -0.025920868)
 script = ExtResource("3_teowk")
 StartingReserveAmmo = 100
+WeaponScene = ExtResource("4_epef7")
 
 [node name="ShotgunModel" type="Node3D" parent="NavigationRegion3D/player/Camera3D/WeaponHolder" unique_id=1492924325]
 

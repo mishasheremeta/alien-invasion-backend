@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Prologue : Control
 {
-	[Export(PropertyHint.File, "*.tscn")] public string NextScene = "res://world/map.tscn";
+	[Export(PropertyHint.File, "*.tscn")] public string NextScene = "res://map.tscn";
 	[Export] public Font TextFont;
 	[Export] public float Speed = 30f; // символів за секунду
 
